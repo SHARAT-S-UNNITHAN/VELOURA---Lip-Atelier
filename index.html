@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#4c0718" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="description" content="VELOURA — a scroll-driven 3D lipstick atelier. Eight shades, one velvet obsession. Designed and built by Sharat S Unnithan." />
+  <meta property="og:title" content="VELOURA — Lip Atelier" />
+  <meta property="og:description" content="Eight shades. One velvet obsession. A scroll-driven 3D lipstick experience." />
+  <meta property="og:type" content="website" />
+  <title>VELOURA — Lip Atelier</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <span class="cursor__dot"></span>
+    <span class="cursor__ring"></span>
+  </div>
+
+  <!-- ══════════ PRELOADER ══════════ -->
+  <div class="preloader" id="preloader">
+    <canvas class="preloader__liquid" id="liquid-canvas" aria-hidden="true"></canvas>
+    <div class="preloader__vignette" aria-hidden="true"></div>
+    <div class="preloader__center">
+      <div class="preloader__mark" aria-hidden="true">
+        <svg viewBox="0 0 48 30" fill="none" stroke="currentColor" stroke-width="1.1">
+          <path d="M24 8c5-5 12-6.4 17-2.6C44.5 8 46 11.4 46 14c-6.4 1.3-11.6 3.9-15.4 7.6C28.4 23.8 26.1 25 24 25s-4.4-1.2-6.6-3.4C13.6 17.9 8.4 15.3 2 14c0-2.6 1.5-6 5-8.6C12 1.6 19 3 24 8Z"/>
+          <path d="M2 14c6.4 1.3 11.6 3.9 15.4 7.6C19.6 23.8 21.9 25 24 25s4.4-1.2 6.6-3.4C34.4 17.9 39.6 15.3 46 14"/>
+        </svg>
+      </div>
+      <div class="preloader__logo" id="preloader-logo">VELOURA</div>
+      <p class="preloader__tag">Lip atelier &middot; est. 2026</p>
+      <div class="preloader__meter"><i id="preloader-bar"></i></div>
+      <span class="preloader__pct" id="preloader-pct">0%</span>
+    </div>
+    <button class="preloader__skip" id="preloader-skip" type="button">Enter site</button>
+  </div>
+
+  <!-- fixed story canvas (Inside + Ribbon) -->
+  <canvas class="story-canvas" id="story-canvas" aria-hidden="true"></canvas>
+
+  <!-- ══════════ NAV ══════════ -->
+  <header class="nav" id="nav">
+    <a class="brand" href="#sale" aria-label="Veloura home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 48 30" fill="none" stroke="currentColor" stroke-width="1.4">
+          <path d="M24 8c5-5 12-6.4 17-2.6C44.5 8 46 11.4 46 14c-6.4 1.3-11.6 3.9-15.4 7.6C28.4 23.8 26.1 25 24 25s-4.4-1.2-6.6-3.4C13.6 17.9 8.4 15.3 2 14c0-2.6 1.5-6 5-8.6C12 1.6 19 3 24 8Z"/>
+          <path d="M2 14c6.4 1.3 11.6 3.9 15.4 7.6C19.6 23.8 21.9 25 24 25s4.4-1.2 6.6-3.4C34.4 17.9 39.6 15.3 46 14"/>
+        </svg>
+      </span>
+      <span class="brand__word">Veloura</span>
+    </a>
+
+    <nav class="nav__pill" aria-label="Primary">
+      <a href="#sale" data-nav="sale">Sale</a>
+      <a href="#inside" data-nav="inside">Inside</a>
+      <a href="#shop" data-nav="shop">Shop</a>
+      <a href="#reels" data-nav="reels">Reels</a>
+      <a href="#finder" data-nav="finder">Finder</a>
+      <a href="#edit" data-nav="edit">Edit</a>
+      <span class="nav__glow" aria-hidden="true"></span>
+    </nav>
+
+    <div class="nav__tools">
+      <span class="chip chip--off">30% off</span>
+      <button class="bagbtn" id="bagbtn" type="button" aria-label="Open bag">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+        </svg>
+        <span class="bagbtn__count" id="bag-count">0</span>
+      </button>
+      <a class="btn btn--pill" href="#footer">Seal a kiss</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ══════════ 01 · SALE HERO ══════════ -->
+    <section class="hero" id="sale" data-section="sale">
+      <div class="hero__room" aria-hidden="true">
+        <div class="hero__wash"></div>
+        <div class="lightbox lightbox--l"><span>Black</span><span>Friday</span></div>
+        <div class="lightbox lightbox--r"><span>Black</span><span>Friday</span></div>
+        <div class="hero__grain"></div>
+      </div>
+
+      <canvas class="hero__canvas" id="hero-canvas" aria-hidden="true"></canvas>
+
+      <div class="hero__content">
+        <div class="hero__top">
+          <p class="eyebrow eyebrow--wide">Black Friday <span class="dot">·</span> Early access</p>
+          <h1 class="hero__headline">
+            <span class="hero__pct">30<sup>%</sup></span>
+            <span class="hero__off">off<br /><em>everything</em></span>
+          </h1>
+        </div>
+
+        <div class="hero__shade">
+          <p class="hero__shade-no"><span data-hero-no>05</span> / 08 <span class="dot">·</span> <span data-hero-finish>Velvet</span></p>
+          <p class="hero__shade-name" data-hero-name>Cherry Kiss</p>
+          <div class="hero__arrows">
+            <button class="round round--sm" id="hero-prev" type="button" aria-label="Previous shade">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M15 5l-7 7 7 7"/></svg>
+            </button>
+            <button class="round round--sm" id="hero-next" type="button" aria-label="Next shade">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero__price">
+          <p class="hero__price-old">$<span data-hero-old>28</span></p>
+          <p class="hero__price-new">$<span data-hero-price>19.60</span></p>
+        </div>
+
+        <a class="btn btn--cta hero__cta" href="#shop">Shop the sale <span class="arr">→</span></a>
+
+        <div class="hero__swatches" id="hero-swatches" aria-label="Shades"></div>
+      </div>
+
+      <span class="plus plus--tl" aria-hidden="true"></span>
+      <span class="plus plus--tr" aria-hidden="true"></span>
+      <span class="plus plus--bl" aria-hidden="true"></span>
+      <span class="plus plus--br" aria-hidden="true"></span>
+
+      <div class="scroll-cue" aria-hidden="true"><span></span>Scroll to unwrap</div>
+    </section>
+
+    <!-- ══════════ 02 · INSIDE (4 CHAPTERS) ══════════ -->
+    <section class="inside" id="inside" data-section="inside">
+      <div class="inside__scroll">
+        <div class="inside__stage">
+          <div class="inside__hotspots" id="hotspots" aria-hidden="true"></div>
+
+          <div class="inside__copy">
+            <div class="chapter-index">
+              <span data-chapter-now>01</span><i><b id="chapter-fill"></b></i><span>04</span>
+            </div>
+            <p class="eyebrow" data-chapter-eyebrow>Chapter 01 — The case</p>
+            <h2 class="display display--xl" data-chapter-title>Dressed in gold</h2>
+            <p class="lede" data-chapter-body></p>
+          </div>
+
+          <div class="chapters" id="chapters" aria-label="Chapters"></div>
+          <p class="inside__hint">Scroll to unwrap <span>↓</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ 03 · RIBBON SWIRL ══════════ -->
+    <section class="ribbon" id="ribbon" data-section="ribbon">
+      <div class="ribbon__scroll">
+        <div class="ribbon__stage">
+          <div class="ribbon__word" aria-hidden="true">VELOURA</div>
+          <div class="ribbon__copy">
+            <p class="eyebrow">The signature swirl</p>
+            <h2 class="ribbon__title">Wrapped in <em>velvet</em></h2>
+            <p class="ribbon__foot">One shade. Eight ways to wear it.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ 04 · MUSE ARC ══════════ -->
+    <section class="muse" id="shop" data-section="shop">
+      <header class="section-head">
+        <div class="section-head__left">
+          <p class="eyebrow">Ten portraits <span class="dot">·</span> eight shades</p>
+          <h2 class="display display--xl">Worn by <em>muses</em></h2>
+        </div>
+        <div class="section-head__right">
+          <p class="section-note">Ten faces, eight Veloura shades — worn the way they're meant to be worn. Pause on a portrait, add its shade to your bag.</p>
+          <p class="drag-hint"><span>↔</span> Drag to explore</p>
+        </div>
+      </header>
+
+      <div class="arc" id="arc">
+        <div class="arc__ring" id="arc-ring"></div>
+        <div class="arc__fade arc__fade--l" aria-hidden="true"></div>
+        <div class="arc__fade arc__fade--r" aria-hidden="true"></div>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track" id="marquee-track"></div>
+      </div>
+
+      <div class="section-actions">
+        <a class="btn btn--ghost" href="#swatch">Shop all shades <span class="arr">→</span></a>
+        <a class="btn btn--ghost" href="#finder">Find your match <span class="arr">→</span></a>
+      </div>
+    </section>
+
+    <!-- ══════════ 05 · MUSE FILM ══════════ -->
+    <section class="film" data-section="film">
+      <header class="film__head">
+        <p class="eyebrow">The campaign <span class="dot">·</span> 2026</p>
+        <h2 class="display display--xl">Feel the <em>velvet</em></h2>
+      </header>
+
+      <div class="film__stage">
+        <div class="film__stills film__stills--l" id="film-stills-l" aria-hidden="true"></div>
+
+        <div class="film__frame">
+          <span class="brk brk--tl" aria-hidden="true"></span>
+          <span class="brk brk--tr" aria-hidden="true"></span>
+          <span class="brk brk--bl" aria-hidden="true"></span>
+          <span class="brk brk--br" aria-hidden="true"></span>
+          <div class="film__screen" id="film-screen">
+            <div class="film__bloom" aria-hidden="true"></div>
+            <div class="film__lips" id="film-lips" aria-hidden="true"></div>
+            <div class="film__vignette" aria-hidden="true"></div>
+            <div class="film__scan" aria-hidden="true"></div>
+            <div class="film__caption">
+              <p>Veloura, in motion</p>
+              <span>Chapter one — the red</span>
+            </div>
+          </div>
+          <button class="sound-chip" id="sound-chip" type="button">
+            <span class="sound-chip__bars" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span data-sound-label>Sound on</span>
+          </button>
+        </div>
+
+        <div class="film__stills film__stills--r" id="film-stills-r" aria-hidden="true"></div>
+      </div>
+
+      <a class="btn btn--ghost film__cta" href="#swatch">Shop the collection <span class="arr">→</span></a>
+    </section>
+
+    <!-- ══════════ 06 · SWATCH BAR ══════════ -->
+    <section class="swatch" id="swatch" data-section="swatch">
+      <header class="section-head section-head--split">
+        <div class="section-head__left">
+          <p class="eyebrow">The swatch bar <span class="dot">·</span> eight shades</p>
+          <h2 class="display display--xl">Pick your <em>pout</em></h2>
+        </div>
+        <div class="section-head__right">
+          <p class="section-note">Tilt a card, hover to paint a swatch, press it. Hit <span class="inline-plus">+</span> to drop a shade into your bag.</p>
+          <p class="drag-hint"><span>↔</span> Drag or scroll</p>
+        </div>
+      </header>
+
+      <div class="swatch__viewport" id="swatch-viewport">
+        <div class="swatch__track" id="swatch-track"></div>
+      </div>
+    </section>
+
+    <!-- ══════════ 07 · LIP REELS ══════════ -->
+    <section class="reels" id="reels" data-section="reels">
+      <header class="section-head section-head--split">
+        <div class="section-head__left">
+          <p class="eyebrow">Lip reels <span class="dot">·</span> six films</p>
+          <h2 class="display display--xl">On the <em>lips</em></h2>
+        </div>
+        <div class="section-head__right">
+          <p class="section-note">Six shades filmed the way they get worn: swatched, blotted, kissed, laughed in. Tap the centre reel to go full screen.</p>
+          <p class="drag-hint"><span>↔</span> Drag or scroll</p>
+        </div>
+      </header>
+
+      <div class="sprocket" aria-hidden="true"></div>
+
+      <div class="reels__stage" id="reels-stage">
+        <div class="reels__track" id="reels-track"></div>
+      </div>
+
+      <div class="reels__controls">
+        <button class="round" id="reel-prev" type="button" aria-label="Previous reel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <button class="round round--solid" id="reel-toggle" type="button" aria-label="Pause">
+          <svg class="ico-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg>
+          <svg class="ico-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
+        </button>
+        <button class="round" id="reel-next" type="button" aria-label="Next reel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ══════════ 08 · SHADE FINDER ══════════ -->
+    <section class="finder" id="finder" data-section="finder">
+      <header class="finder__head">
+        <p class="eyebrow">Try it on</p>
+        <h2 class="display display--xl">Find your <em>match</em></h2>
+      </header>
+
+      <div class="finder__panel">
+        <div class="finder__stage" id="finder-stage">
+          <svg class="lip-svg" id="lip-svg" viewBox="0 0 900 620" role="img" aria-label="Virtual lip try-on">
+            <defs>
+              <radialGradient id="skinGrad" cx="50%" cy="42%" r="78%">
+                <stop offset="0%" stop-color="#e6bfa6"/>
+                <stop offset="55%" stop-color="#d5a487"/>
+                <stop offset="100%" stop-color="#a96f50"/>
+              </radialGradient>
+              <linearGradient id="lipGrad" x1="0" y1="0" x2="0.2" y2="1">
+                <stop offset="0%" stop-color="#d0324f"/>
+                <stop offset="45%" stop-color="#a5122f"/>
+                <stop offset="100%" stop-color="#6d081d"/>
+              </linearGradient>
+              <linearGradient id="lipSheen" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+              </linearGradient>
+              <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="14"/>
+              </filter>
+              <filter id="soft2" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="4"/>
+              </filter>
+              <filter id="pores" x="0" y="0" width="100%" height="100%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="7" result="n"/>
+                <feColorMatrix in="n" type="saturate" values="0" result="g"/>
+                <feComponentTransfer in="g" result="c">
+                  <feFuncA type="table" tableValues="0 0.16"/>
+                </feComponentTransfer>
+                <feBlend in="SourceGraphic" in2="c" mode="multiply"/>
+              </filter>
+              <clipPath id="mouthClip">
+                <path d="M450 268c-26-22-58-34-96-31-26 2-49 12-74 16-19 3-37 1-54-5 10 30 30 55 58 72 34 21 75 31 116 28 20-1 36-6 50-13 14 7 30 12 50 13 41 3 82-7 116-28 28-17 48-42 58-72-17 6-35 8-54 5-25-4-48-14-74-16-38-3-70 9-96 31Z"/>
+              </clipPath>
+            </defs>
+
+            <rect width="900" height="620" fill="url(#skinGrad)" filter="url(#pores)"/>
+            <ellipse cx="450" cy="190" rx="420" ry="180" fill="#ffffff" opacity="0.07"/>
+            <ellipse cx="450" cy="330" rx="330" ry="200" fill="#3a1408" opacity="0.16" filter="url(#soft)"/>
+
+            <g id="lip-shape">
+              <path d="M450 268c-26-22-58-34-96-31-26 2-49 12-74 16-19 3-37 1-54-5 10 30 30 55 58 72 34 21 75 31 116 28 20-1 36-6 50-13 14 7 30 12 50 13 41 3 82-7 116-28 28-17 48-42 58-72-17 6-35 8-54 5-25-4-48-14-74-16-38-3-70 9-96 31Z" fill="#1c0309" opacity="0.3" transform="translate(0 12)" filter="url(#soft2)"/>
+              <path id="lip-base" d="M450 268c-26-22-58-34-96-31-26 2-49 12-74 16-19 3-37 1-54-5 10 30 30 55 58 72 34 21 75 31 116 28 20-1 36-6 50-13 14 7 30 12 50 13 41 3 82-7 116-28 28-17 48-42 58-72-17 6-35 8-54 5-25-4-48-14-74-16-38-3-70 9-96 31Z" fill="url(#lipGrad)"/>
+              <path d="M450 268c-26-22-58-34-96-31-26 2-49 12-74 16-19 3-37 1-54-5 10 30 30 55 58 72 34 21 75 31 116 28 20-1 36-6 50-13 14 7 30 12 50 13 41 3 82-7 116-28 28-17 48-42 58-72-17 6-35 8-54 5-25-4-48-14-74-16-38-3-70 9-96 31Z" fill="none" stroke="#3d0713" stroke-opacity="0.45" stroke-width="2.5"/>
+
+              <g clip-path="url(#mouthClip)" opacity="0.28">
+                <path d="M300 240c-4 30-2 62 4 92" stroke="#4d0817" stroke-width="3" fill="none" opacity="0.5"/>
+                <path d="M340 232c-4 34-2 70 4 104" stroke="#4d0817" stroke-width="2.4" fill="none" opacity="0.42"/>
+                <path d="M380 226c-3 36-1 76 4 112" stroke="#4d0817" stroke-width="2.4" fill="none" opacity="0.4"/>
+                <path d="M420 222c-2 40 0 82 3 120" stroke="#4d0817" stroke-width="2" fill="none" opacity="0.35"/>
+                <path d="M480 222c2 40 0 82-3 120" stroke="#4d0817" stroke-width="2" fill="none" opacity="0.35"/>
+                <path d="M520 226c3 36 1 76-4 112" stroke="#4d0817" stroke-width="2.4" fill="none" opacity="0.4"/>
+                <path d="M560 232c4 34 2 70-4 104" stroke="#4d0817" stroke-width="2.4" fill="none" opacity="0.42"/>
+                <path d="M600 240c4 30 2 62-4 92" stroke="#4d0817" stroke-width="3" fill="none" opacity="0.5"/>
+              </g>
+
+              <path d="M450 268c-26-22-58-34-96-31-26 2-49 12-74 16-19 3-37 1-54-5 10 30 30 55 58 72 34 21 75 31 116 28 20-1 36-6 50-13 14 7 30 12 50 13 41 3 82-7 116-28 28-17 48-42 58-72-17 6-35 8-54 5-25-4-48-14-74-16-38-3-70 9-96 31Z" fill="url(#lipSheen)" opacity="0.16" style="mix-blend-mode:screen"/>
+              <ellipse cx="372" cy="322" rx="42" ry="16" fill="#ffffff" opacity="0.22" filter="url(#soft2)"/>
+              <ellipse cx="540" cy="322" rx="46" ry="15" fill="#ffffff" opacity="0.2" filter="url(#soft2)"/>
+              <ellipse cx="450" cy="352" rx="70" ry="12" fill="#ffffff" opacity="0.14" filter="url(#soft2)"/>
+              <path d="M296 262c40 5 78 15 112 32" stroke="#ffffff" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.22" filter="url(#soft2)"/>
+              <path d="M604 262c-40 5-78 15-112 32" stroke="#ffffff" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.22" filter="url(#soft2)"/>
+
+              <path d="M450 268c-26-22-58-34-96-31-26 2-49 12-74 16-19 3-37 1-54-5 10 30 30 55 58 72 34 21 75 31 116 28 20-1 36-6 50-13 14 7 30 12 50 13 41 3 82-7 116-28 28-17 48-42 58-72-17 6-35 8-54 5-25-4-48-14-74-16-38-3-70 9-96 31Z" fill="none" stroke="#2b040e" stroke-opacity="0.6" stroke-width="1.5"/>
+              <path d="M450 268c-26-22-58-34-96-31-26 2-49 12-74 16-19 3-37 1-54-5 10 30 30 55 58 72 34 21 75 31 116 28 20-1 36-6 50-13 14 7 30 12 50 13 41 3 82-7 116-28 28-17 48-42 58-72-17 6-35 8-54 5-25-4-48-14-74-16-38-3-70 9-96 31Z" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1" transform="translate(0 -2)"/>
+            </g>
+          </svg>
+
+          <div class="arm-swatch" aria-hidden="true">
+            <svg viewBox="0 0 120 40" fill="none"><path id="arm-swatch-path" d="M8 26c14-14 24 6 38-4s24 8 38-2 20 4 28 2" stroke="#c2173a" stroke-width="9" stroke-linecap="round"/></svg>
+            <span>Arm swatch</span>
+          </div>
+        </div>
+
+        <div class="finder__info">
+          <div class="finder__title-row">
+            <div>
+              <h3 data-finder-name>Cherry Kiss</h3>
+              <p class="finder__meta" data-finder-meta>Velvet <span class="dot">·</span> Black cherry <span class="dot">·</span> Vitamin E <span class="dot">·</span> $28</p>
+            </div>
+            <button class="btn btn--pill btn--light" id="see-3d" type="button">See it in 3D <span class="arr">→</span></button>
+          </div>
+
+          <div class="finder__group">
+            <p class="finder__label">Skin tone</p>
+            <div class="tones" id="tones" role="group" aria-label="Skin tone"></div>
+          </div>
+
+          <div class="finder__group">
+            <p class="finder__label">Shade</p>
+            <div class="pills" id="shade-pills" role="group" aria-label="Shade"></div>
+          </div>
+
+          <p class="finder__fine">Colour is calibrated for screen. Try a shade, then see it in 3D.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ 09 · THE EDIT ══════════ -->
+    <section class="edit" id="edit" data-section="edit">
+      <header class="edit__head">
+        <p class="eyebrow">The edit <span class="dot">·</span> Winter 2026</p>
+        <h2 class="display display--lg">Top 7 Veloura Shades <em>for Winter 2026</em></h2>
+        <p class="edit__hint">Hover a shade to meet it <span class="dot">·</span> <span class="inline-plus">+</span> to bag</p>
+      </header>
+
+      <div class="edit__stage" id="edit-stage">
+        <canvas id="edit-canvas" aria-hidden="true"></canvas>
+        <div class="edit__light" aria-hidden="true"></div>
+        <div class="edit__card" id="edit-card" aria-hidden="true">
+          <div class="edit__card-top">
+            <p><span data-edit-no>01</span> <span class="dot">·</span> <span data-edit-finish>Cream</span></p>
+            <button class="round round--sm round--light" id="edit-add" type="button" aria-label="Add shade to bag">+</button>
+          </div>
+          <p class="edit__card-name" data-edit-name>Rose Petal</p>
+          <p class="edit__card-meta"><span data-edit-ing>Rose oil · Shea</span> <span data-edit-price>$26</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ FOOTER ══════════ -->
+    <footer class="footer" id="footer">
+      <div class="footer__cta">
+        <p class="eyebrow">Join the list</p>
+        <h2 class="display display--lg">First dibs, <em>always.</em></h2>
+        <form class="footer__form" id="newsletter">
+          <input type="email" placeholder="your@email.com" aria-label="Email address" required />
+          <button class="btn btn--pill btn--light" type="submit">Seal a kiss <span class="arr">→</span></button>
+        </form>
+        <p class="footer__note" id="newsletter-note">No noise. Eight drops a year, early access, and the occasional love letter.</p>
+      </div>
+
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <p class="brand__word">Veloura</p>
+          <p>Lip atelier. Eight shades, one velvet obsession. Made to be worn, not saved.</p>
+        </div>
+        <div class="footer__col">
+          <p class="footer__col-title">Shop</p>
+          <a href="#shop">All shades</a>
+          <a href="#swatch">The swatch bar</a>
+          <a href="#finder">Shade finder</a>
+          <a href="#edit">The edit</a>
+        </div>
+        <div class="footer__col">
+          <p class="footer__col-title">Atelier</p>
+          <a href="#inside">Inside a lipstick</a>
+          <a href="#reels">Lip reels</a>
+          <a href="#footer">Contact</a>
+          <a href="#footer">Stockists</a>
+        </div>
+        <div class="footer__col">
+          <p class="footer__col-title">Follow</p>
+          <a href="#footer">Instagram</a>
+          <a href="#footer">TikTok</a>
+          <a href="#footer">Pinterest</a>
+          <a href="#footer">Newsletter</a>
+        </div>
+      </div>
+
+      <div class="footer__base">
+        <p>© 2026 Veloura Atelier. All rights reserved.</p>
+        <p class="footer__credit">Designed &amp; built by <b>Sharat S Unnithan</b></p>
+        <p>Three.js · GSAP · Lenis</p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ══════════ HUD ══════════ -->
+  <div class="hud" aria-hidden="true">
+    <span id="scroll-pct">Scroll 000%</span>
+    <span id="hud-shade">Shade 05/08 · Twist 000°</span>
+  </div>
+
+  <!-- ══════════ BAG ══════════ -->
+  <div class="bag-scrim" id="bag-scrim"></div>
+  <aside class="bag" id="bag" aria-hidden="true" aria-label="Your bag">
+    <header class="bag__head">
+      <p class="eyebrow">Your bag <span class="bag__count" data-bag-count>0</span></p>
+      <button class="round round--sm" id="bag-close" type="button" aria-label="Close bag">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+    <div class="bag__body">
+      <ul class="bag__items" id="bag-items"></ul>
+      <p class="bag__empty" id="bag-empty">Nothing here yet. Pick a pout.</p>
+    </div>
+    <footer class="bag__foot">
+      <div class="bag__subtotal"><span>Subtotal</span><b id="bag-total">$0</b></div>
+      <p class="bag__ship">Complimentary shipping over $50 · 30% off applied</p>
+      <button class="btn btn--cta bag__checkout" id="bag-checkout" type="button">Checkout <span class="arr">→</span></button>
+    </footer>
+  </aside>
+
+  <!-- ══════════ REEL VIEWER ══════════ -->
+  <div class="viewer" id="viewer" aria-hidden="true" role="dialog" aria-label="Reel viewer">
+    <div class="viewer__backdrop" id="viewer-backdrop"></div>
+    <div class="viewer__peek viewer__peek--l" id="viewer-peek-l"></div>
+    <div class="viewer__peek viewer__peek--r" id="viewer-peek-r"></div>
+
+    <div class="viewer__top">
+      <div class="viewer__id">
+        <span class="viewer__avatar" aria-hidden="true">V</span>
+        <div><b>veloura</b><span data-viewer-tag>Cherry Kiss</span></div>
+      </div>
+      <div class="viewer__top-actions">
+        <button class="round round--sm" id="viewer-sound" type="button" aria-label="Toggle sound">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 10v4h3l4 3V7l-4 3H5Z"/><path d="M16 9c1.3 1.6 1.3 4.4 0 6"/></svg>
+        </button>
+        <button class="round round--sm" id="viewer-close" type="button" aria-label="Close viewer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="viewer__progress" id="viewer-progress"><i></i></div>
+
+    <button class="viewer__side viewer__side--l" id="viewer-prev" type="button" aria-label="Previous reel"></button>
+    <button class="viewer__side viewer__side--r" id="viewer-next" type="button" aria-label="Next reel"></button>
+
+    <article class="viewer__card" id="viewer-card">
+      <div class="viewer__art" id="viewer-art">
+        <span class="viewer__reelno" data-viewer-no>Reel 02</span>
+        <span class="viewer__time" data-viewer-time>0:15</span>
+        <div class="viewer__art-lips" id="viewer-lips" aria-hidden="true"></div>
+        <div class="viewer__art-shade" aria-hidden="true"></div>
+      </div>
+      <div class="viewer__body">
+        <p class="eyebrow" data-viewer-shade>Rose Petal</p>
+        <h3 data-viewer-title>Velvet, two ways</h3>
+        <p class="viewer__line" data-viewer-line>Studio pink, worn two ways — blotted, then glossed.</p>
+        <div class="viewer__buy">
+          <p><span data-viewer-price>$26</span> <small>30% off at checkout</small></p>
+          <button class="btn btn--pill btn--light" data-viewer-add type="button">Add to bag</button>
+        </div>
+        <a class="viewer__all" href="#swatch" id="viewer-all">All shades <span class="arr">→</span></a>
+      </div>
+    </article>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
