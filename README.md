@@ -64,18 +64,18 @@ Open `http://localhost:5199/`. The preloader takes ~4.6s to drain — wait for i
 
 | Section | Screenshot | Description |
 |---------|------------|-------------|
-| Hero | `./screenshots/hero-featured.png` | Central lipstick with 6 fan shades, hero wash gradients, grain texture, central scale animation. |
-| Inside | `./screenshots/inside-featured.png` | 4 chapter scroll, ribbon morph, chapter hotspots overlaid on the fixed story canvas. |
-| Ribbon | `./screenshots/edit-featured.png` | The swirling ribbon transitioning from inside to ribbon mode. |
-| Muses | `./screenshots/m04-muse.png` | Editorial gradient cards with split-text reveal on scroll. |
-| Film | `./screenshots/07-film.png` | Grid of editorial cards with hover lightboxes. |
-| Swatch | `./screenshots/09-swatch.png` | 8 pre-rendered shade cards with SVG-lip fallback. |
-| Reels | `./screenshots/10-reels.png` | 6 reel cards in a centered track, hover skew effect. |
-| Viewer | `./screenshots/viewer-featured.png` | Full-screen drawer with swipe navigation, shade details, add-to-bag. |
-| Finder | `./screenshots/finder-featured.png` | Two-step try-on: skin tone + shade selection, with "see in 3D" callback. |
-| Edit | `./screenshots/edit-featured.png` | 8 lipsticks on cream plinths, hover pin-cards with shade info. |
-| Bag | `./screenshots/15-bag.png` | Drawer cart with quantity, success toast, and newsletter integration. |
-| Footer | `./screenshots/16-footer.png` | Navigation pills, newsletter form, section links. |
+| Hero | ![hero-featured.png](./screenshots/hero-featured.png) | Central lipstick with 6 fan shades, hero wash gradients, grain texture, central scale animation. |
+| Inside | ![inside-featured.png](./screenshots/inside-featured.png) | 4 chapter scroll, ribbon morph, chapter hotspots overlaid on the fixed story canvas. |
+| Ribbon | ![edit-featured.png](./screenshots/edit-featured.png) | The swirling ribbon transitioning from inside to ribbon mode. |
+| Muses | ![m04-muse.png](./screenshots/m04-muse.png) | Editorial gradient cards with split-text reveal on scroll. |
+| Film | ![07-film.png](./screenshots/07-film.png) | Grid of editorial cards with hover lightboxes. |
+| Swatch | ![09-swatch.png](./screenshots/09-swatch.png) | 8 pre-rendered shade cards with SVG-lip fallback. |
+| Reels | ![10-reels.png](./screenshots/10-reels.png) | 6 reel cards in a centered track, hover skew effect. |
+| Viewer | ![viewer-featured.png](./screenshots/viewer-featured.png) | Full-screen drawer with swipe navigation, shade details, add-to-bag. |
+| Finder | ![finder-featured.png](./screenshots/finder-featured.png) | Two-step try-on: skin tone + shade selection, with "see in 3D" callback. |
+| Edit | ![edit-featured.png](./screenshots/edit-featured.png) | 8 lipsticks on cream plinths, hover pin-cards with shade info. |
+| Bag | ![15-bag.png](./screenshots/15-bag.png) | Drawer cart with quantity, success toast, and newsletter integration. |
+| Footer | ![16-footer.png](./screenshots/16-footer.png) | Navigation pills, newsletter form, section links. |
 
 ---
 
