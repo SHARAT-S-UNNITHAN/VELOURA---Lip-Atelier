@@ -1,28 +1,30 @@
 # VELOURA — Lip Atelier
 
-A premium, scroll-driven 3D lipstick website built entirely from procedural geometry, SVG, and code. No stock photography, no model files — every lipstick, lip, and editorial element is generated programmatically.
+<span style="color: var(--rose);">A premium, scroll-driven 3D lipstick website built entirely from procedural geometry, SVG, and code.</span>
+
+<span style="color: var(--cream);">No stock photography, no model files — every lipstick, lip, and editorial element is generated programmatically.</span>
 
 ---
 
 ## 🌿 Brand
 
-**VELOURA — Lip Atelier**. A curated collection of 8 shades across a deep wine/ruby/rose gold/cream palette. The typeface is Bodoni Moda paired with Inter. The visual language is architectural, tactile, and unapologetically analog‑in‑digital.
+<span style="color: var(--wine);">VELOURA — Lip Atelier</span>. A curated collection of 8 shades across a deep wine/ruby/rose gold/cream palette. The typeface is Bodoni Moda paired with Inter. The visual language is architectural, tactile, and unapologetically analog‑in‑digital.
 
 - **Designed & built by** Sharat S Unnithan
 - No stock photography, no model files, no third‑party artwork — everything is procedural.
-- Brand palette: Wine Deep · Ruby · Rose Gold · Cream
-- Typography: Bodoni Moda (headings) + Inter (UI)
+- Brand palette: `<span style="color: var(--wine);">Wine Deep</span>` · `<span style="color: var(--ruby);">Ruby</span>` · `<span style="color: var(--rose);">Rose Gold</span>` · `<span style="color: var(--cream);">Cream</span>`
+- Typography: `<span style="font-family: 'Bodoni Moda', Georgia, serif;">Bodoni Moda</span>` (headings) + `<span style="font-family: Inter, system-ui, sans-serif;">Inter</span>` (UI)
 
 ---
 
-## ✨ Features (per the design notes)
+## ✨ Features
 
-| Feature | Description |
-|---------|-------------|
-| **Preloader** | A glossy ruby‑flood liquid animation that drains into the nav wordmark — coded entirely with canvas 2D, no video. |
+| Feature | |
+|---|---|
+| **Preloader** | Glossy ruby‑flood liquid animation that drains into the nav wordmark — coded entirely with canvas 2D, no video. |
 | **Sale Hero** | Central lipstick surrounded by 6 fan shades, interactive pointer drift, central scale animation (0.86 desktop / 0.74 mobile). |
 | **Inside — 4 Chapters** | Scroll‑driven story with 4 chapter poses, a shared fixed `#story-canvas` for both inside and the ribbon swirl, chapter hotspots that map 3D positions to 2D screen coordinates. |
-| **Ribbon Swirl** | A rotating ribbon that morphs from inside mode to ribbon mode on scroll, with a subtle spin animation. |
+| **Ribbon Swirl** | Rotating ribbon that morphs from inside mode to ribbon mode on scroll, with a subtle spin animation. |
 | **Muses (8)** | Editorial cards with gradient backgrounds, split‑text reveals on scroll, and “see‑in‑3D” callbacks that drift the hero lipstick to the selected shade. |
 | **Film Editorial** | Grid of editorial cards with hover lightboxes and blend‑mode overlays. |
 | **Swatch Bar** | 8 pre‑rendered PNG swatch cards (one render per shade at boot) with SVG‑lip fallbacks. |
@@ -62,20 +64,20 @@ Open `http://localhost:5199/`. The preloader takes ~4.6s to drain — wait for i
 
 ## 📸 Screenshots
 
-| Section | Description |
-|---------|-------------|
-| **Hero** | Central lipstick with 6 fan shades, hero wash gradients, grain texture, central scale animation. |
-| **Inside** | 4 chapter scroll, ribbon morph, chapter hotspots overlaid on the fixed story canvas. |
-| **Ribbon** | The swirling ribbon transitioning from inside to ribbon mode. |
-| **Muses** | Editorial gradient cards with split‑text reveal on scroll. |
-| **Film** | Grid of editorial cards with hover lightboxes. |
-| **Swatch** | 8 pre‑rendered shade cards with SVG‑lip fallback. |
-| **Reels** | 6 reel cards in a centered track, hover skew effect. |
-| **Viewer** | Full‑screen drawer with swipe navigation, shade details, add‑to‑bag. |
-| **Finder** | Two‑step try‑on: skin tone + shade selection, with “see in 3D” callback. |
-| **Edit** | 8 lipsticks on cream plinths, hover pin‑cards with shade info. |
-| **Bag** | Drawer cart with quantity, success toast, and newsletter integration. |
-| **Footer** | Navigation pills, newsletter form, section links. |
+| Section | Screenshot | |
+|---|---|---|
+| **Hero** | `./screenshots/hero-featured.png` | Central lipstick with 6 fan shades, hero wash gradients, grain texture, central scale animation. |
+| **Inside** | `./screenshots/inside-featured.png` | 4 chapter scroll, ribbon morph, chapter hotspots overlaid on the fixed story canvas. |
+| **Ribbon** | `./screenshots/edit-featured.png` | The swirling ribbon transitioning from inside to ribbon mode. |
+| **Muses** | `./screenshots/m04-muse.png` | Editorial gradient cards with split‑text reveal on scroll. |
+| **Film** | `./screenshots/07-film.png` | Grid of editorial cards with hover lightboxes. |
+| **Swatch** | `./screenshots/09-swatch.png` | 8 pre‑rendered shade cards with SVG‑lip fallback. |
+| **Reels** | `./screenshots/10-reels.png` | 6 reel cards in a centered track, hover skew effect. |
+| **Viewer** | `./screenshots/viewer-featured.png` | Full‑screen drawer with swipe navigation, shade details, add‑to‑bag. |
+| **Finder** | `./screenshots/finder-featured.png` | Two‑step try‑on: skin tone + shade selection, with “see in 3D” callback. |
+| **Edit** | `./screenshots/edit-featured.png` | 8 lipsticks on cream plinths, hover pin‑cards with shade info. |
+| **Bag** | `./screenshots/15-bag.png` | Drawer cart with quantity, success toast, and newsletter integration. |
+| **Footer** | `./screenshots/16-footer.png` | Navigation pills, newsletter form, section links. |
 
 ---
 
@@ -83,42 +85,42 @@ Open `http://localhost:5199/`. The preloader takes ~4.6s to drain — wait for i
 
 ```
 veloura/
-├─ dist/                 # Production build (generated by vite build)
-├─ node_modules/         # Dependencies
-├─ public/
-│  └─ favicon.svg        # VELOURA wordmark, 32×32 SVG
-├─ src/
-│  ├─ index.html         # Full markup — preloader, canvases, sections, footer
-│  ├─ style.css          # Design system, backdrop‑filters, blend‑modes, responsive
-│  ├─ main.js            # Boot sequence, scene wiring, preloader/reveals
-│  ├─ data.js            # SHADES, CHAPTERS, MUSES, REELS, SKINS — all procedural SVG
-│  ├─ gl/
-│  │  ├─ studio.js       # Renderer, lights, shared textures (glow, petal, wordmark)
-│  │  ├─ lipstick.js     # Lathed geometry + materials + cap‑fade logic
-│  │  ├─ hero.js         # Hero scene: central lip + 6 fans + pointer drift
-│  │  ├─ story.js        # Inside + ribbon shared canvas
-│  │  ├─ edit.js         # Still‑life edit scene with picking & hover cards
-│  │  └─ prerender.js    # One‑off canvas render per shade for swatch PNGs
-│  ├─ sections/
-│  │  ├─ hero.js         # HUD, shade HUD, enter‑site CTA
-│  │  ├─ inside.js       # Chapter progress, hotspot positioning
-│  │  ├─ muse.js         # Muse cards, see‑in‑3D callback
-│  │  ├─ film.js         # Film grid + lightboxes
-│  │  ├─ swatch.js       # Swatch card interaction
-│  │  ├─ reels.js        # Reel track + center‑active logic
-│  │  ├─ viewer.js       # Full‑screen reel viewer + swipe
-│  │  ├─ finder.js       # Tone + shade selection + see‑in‑3D
-│  │  └─ edit.js         # Edit hover cards + add‑to‑bag
-│  └─ ui/
-│     ├─ preloader.js    # Liquid drain + petals + wordmark animation
-│     ├─ cursor.js       # Custom cursor with blend‑mode ring
-│     ├─ scroll.js       # Lenis smooth scroll + ScrollTrigger sync
-│     ├─ nav.js          # Fixed nav pills + section observation
-│     ├─ reveals.js      # Split‑text + fade‑in on scroll
-│     ├─ bag.js          # Cart drawer + newsletter
-│     ├─ toast.js        # Tiny success toast
-│     └─ cursor.js       # Custom cursor with blend‑mode ring
-└─ README.md             # This file
+├─ dist/                                 # Production build (generated by vite build)
+├─ node_modules/                         # Dependencies
+├─ public/                               # Public assets
+│  └─ favicon.svg                        # VELOURA wordmark, 32×32 SVG
+├─ src/                                  # Source files
+│  ├─ index.html                         # Full markup — preloader, canvases, sections, footer
+│  ├─ style.css                          # Design system, backdrop‑filters, blend‑modes, responsive
+│  ├─ main.js                            # Boot sequence, scene wiring, preloader/reveals
+│  ├─ data.js                            # SHADES, CHAPTERS, MUSES, REELS, SKINS — all procedural SVG
+│  ├─ gl/                                # Three.js scene modules
+│  │  ├─ studio.js                       # Renderer, lights, shared textures (glow, petal, wordmark)
+│  │  ├─ lipstick.js                     # Lathed geometry + materials + cap‑fade logic
+│  │  ├─ hero.js                         # Hero scene: central lip + 6 fans + pointer drift
+│  │  ├─ story.js                        # Inside + ribbon shared canvas
+│  │  ├─ edit.js                         # Still‑life edit scene with picking & hover cards
+│  │  └─ prerender.js                    # One‑off canvas render per shade for swatch PNGs
+│  ├─ sections/                          # Section modules
+│  │  ├─ hero.js                         # HUD, shade HUD, enter‑site CTA
+│  │  ├─ inside.js                       # Chapter progress, hotspot positioning
+│  │  ├─ muse.js                         # Muse cards, see‑in‑3D callback
+│  │  ├─ film.js                         # Film grid + lightboxes
+│  │  ├─ swatch.js                       # Swatch card interaction
+│  │  ├─ reels.js                        # Reel track + center‑active logic
+│  │  ├─ viewer.js                       # Full‑screen reel viewer + swipe
+│  │  ├─ finder.js                       # Tone + shade selection + see‑in‑3D
+│  │  └─ edit.js                         # Edit hover cards + add‑to‑bag
+│  └─ ui/                                # UI modules
+│     ├─ preloader.js                    # Liquid drain + petals + wordmark animation
+│     ├─ cursor.js                       # Custom cursor with blend‑mode ring
+│     ├─ scroll.js                       # Lenis smooth scroll + ScrollTrigger sync
+│     ├─ nav.js                          # Fixed nav pills + section observation
+│     ├─ reveals.js                      # Split‑text + fade‑in on scroll
+│     ├─ bag.js                          # Cart drawer + newsletter
+│     ├─ toast.js                        # Tiny success toast
+│     └─ cursor.js                       # Custom cursor with blend‑mode ring
+└─ README.md                             # This file
 ```
 
 ---
@@ -163,4 +165,4 @@ Built by **Sharat S Unnithan** — feel free to reach out via the newsletter for
 
 ---
 
-*VELOURA — Lip Atelier. All artwork procedural. No stock photography. No model files. Built with Three.js, GSAP, and Lenis.*
+<span style="color: var(--rose);">VELOURA — Lip Atelier. All artwork procedural. No stock photography. No model files. Built with Three.js, GSAP, and Lenis.</span>
